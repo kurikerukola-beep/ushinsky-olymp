@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тренажер подготовки к олимпиаде им. К.Д. Ушинского</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #2b59c3;
+      --primary-hover: #1e429f;
+      --accent: #e8effd;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      flex: 1 1 auto;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #1e3a8a;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .theory-list {
+      padding-left: 18px;
+    }
+
+    .theory-list li {
+      margin-bottom: 10px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--accent);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      display: none;
+      font-size: 0.92rem;
+    }
+
+    .btn-primary {
+      margin-top: 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-top: 12px;
+      resize: vertical;
+    }
+
+    .case-solution {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--success-bg);
+      border-radius: 10px;
+      display: none;
+      color: #14532d;
+      font-size: 0.94rem;
+    }
+
+    .case-solution h4 {
+      margin-bottom: 8px;
+    }
+
+    .case-solution ul {
+      padding-left: 18px;
+    }
+
+    .score-box {
+      text-align: center;
+      padding: 16px;
+    }
+
+    .score-number {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Тренажер к олимпиаде им. К.Д. Ушинского</h1>
+    <p>Подготовка к письменному туру: теория педагогики, психология, наследие Ушинского и разбор кейсов</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('quiz', this)">📝 Тест (8 вопросов)</button>
+    <button class="tab-btn" onclick="switchTab('cases', this)">🧩 Кейсы</button>
+    <button class="tab-btn" onclick="switchTab('theory', this)">📚 Шпаргалка</button>
+  </div>
+
+  <div id="quiz" class="section active">
+    <div class="card" id="quiz-container">
+      <div class="quiz-header">
+        <span id="q-counter">Вопрос 1 из 8</span>
+        <span id="q-topic" class="badge">Наследие Ушинского</span>
+      </div>
+      <div class="question-text" id="q-text">Загрузка вопроса...</div>
+      <div class="options" id="q-options"></div>
+      <div class="explanation" id="q-explanation"></div>
+      <button class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">Следующий вопрос →</button>
+    </div>
+  </div>
+
+  <div id="cases" class="section">
+    <div class="card">
+      <span class="badge">Кейс №1 • Конфликт и авторитет</span>
+      <h2>Новичок в сложившемся коллективе</h2>
+      <p><strong>Ситуация:</strong> В 8 класс пришел новый ученик. Он хорошо учится, но на уроках демонстративно игнорирует правила, перебивает учителя и пытается рассмешить класс, чтобы завоевать статус лидера. Неформальный лидер класса начинает открыто конфликтовать с новичком.</p>
+      <textarea placeholder="Напишите ваш вариант действий педагога (как бы вы ответили на олимпиаде)..."></textarea>
+      <button class="btn-primary" onclick="toggleSolution('sol-1')">Показать эталонный разбор</button>
+      <div class="case-solution" id="sol-1">
+        <h4>Критерии правильного решения (по А.С. Макаренко и возрастной психологии):</h4>
+        <ul>
+          <li><strong>Индивидуальная беседа без зрителей:</strong> Не вступать в публичную перепалку на уроке, так как новичку важна реакция «публики».</li>
+          <li><strong>Переключение энергии в социально значимое русло:</strong> Дать новичку ответственное поручение или роль, где он сможет проявить лидерские качества конструктивно (например, капитан команды в проектной работе).</li>
+          <li><strong>Сотрудничество с активом класса:</strong> Включить обоих лидеров в общую задачу с единой целью, чтобы снизить конкуренцию и объединить коллектив.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge">Кейс №2 • Мотивация и работа с родителями</span>
+      <h2>«Ему ничего не интересно»</h2>
+      <p><strong>Ситуация:</strong> Ученик 10 класса перестал выполнять домашние задания и готовиться к предметам, заявляя, что школьная программа ему в жизни не пригодится. На родительском собрании мама требует от классного руководителя «строго наказать и заставить его учиться».</p>
+      <textarea placeholder="Сформулируйте стратегию разговора с мамой и учеником..."></textarea>
+      <button class="btn-primary" onclick="toggleSolution('sol-2')">Показать эталонный разбор</button>
+      <div class="case-solution" id="sol-2">
+        <h4>Ключевые шаги решения:</h4>
+        <ul>
+          <li><strong>Снятие давления:</strong> Объяснить родителю, что в старшем подростковом возрасте (ведущая деятельность — учебно-профессиональная) внешнее принуждение вызывает только протест.</li>
+          <li><strong>Поиск личного смысла:</strong> Выяснить у подростка его реальные интересы и планы после школы, связать учебные задачи с его будущей профессией или навыками.</li>
+          <li><strong>Договор о зоне ответственности:</strong> Передать ученику право выбора формата заданий или проектной темы, закрепив минимальный обязательный порог.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="theory" class="section">
+    <div class="card">
+      <h2>Главные идеи К.Д. Ушинского</h2>
+      <ul class="theory-list">
+        <li><strong>Принцип народности:</strong> Воспитание должно опираться на родной язык, историю и культуру народа. Без опоры на национальные корни воспитание становится абстрактным и бессильным.</li>
+        <li><strong>Педагогическая антропология:</strong> Главный труд — <em>«Человек как предмет воспитания. Опыт педагогической антропологии»</em>. Чтобы воспитывать человека во всех отношениях, нужно прежде узнать его во всех отношениях (через психологию, физиологию, историю).</li>
+        <li><strong>Роль родного языка:</strong> В книгах <em>«Родное слово»</em> и <em>«Детский мир»</em> Ушинский доказал, что родной язык — лучший наставник, развивающий мышление и духовность ребенка еще до школы.</li>
+        <li><strong>Труд как фактор воспитания:</strong> Свободный, посильный и осмысленный труд — основа счастья и нравственного развития личности.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Базовые понятия психологии и педагогики (для 9–11 классов)</h2>
+      <ul class="theory-list">
+        <li><strong>Зона ближайшего развития (Л.С. Выготский):</strong> Расстояние между уровнем актуального развития (что ребенок делает сам) и уровнем потенциального развития (что он может сделать с помощью взрослого или сверстников).</li>
+        <li><strong>Теория коллектива (А.С. Макаренко):</strong> Принцип параллельного действия (воздействие на личность через коллектив), система перспективных линий и воспитание в труде.</li>
+        <li><strong>Педагогика сотрудничества (Ш.А. Амонашвили, В.А. Сухомлинский):</strong> Гуманно-личностный подход, субъект-субъектные отношения между учителем и учеником вместо авторитарного подавления.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      topic: "Наследие Ушинского",
+      q: "Как называется главный фундаментальный труд К.Д. Ушинского, в котором он обосновал необходимость изучения природы ребенка с позиций разных наук?",
+      options: [
+        "«Великая дидактика»",
+        "«Человек как предмет воспитания. Опыт педагогической антропологии»",
+        "«Сердце отдаю детям»",
+        "«Педагогическая поэма»"
+      ],
+      correct: 1,
+      exp: "Труд «Человек как предмет воспитания» (1868–1869) заложил основы педагогической антропологии в России."
+    },
+    {
+      topic: "Наследие Ушинского",
+      q: "Какой принцип К.Д. Ушинский считал фундаментом всей системы отечественного образования?",
+      options: [
+        "Принцип строгой сословности",
+        "Принцип народности воспитания",
+        "Принцип ранней профилизации",
+        "Принцип полного копирования европейских гимназий"
+      ],
+      correct: 1,
+      exp: "В статье «О народности в общественном воспитании» Ушинский доказал, что у каждого народа своя система воспитания, основанная на родном языке и культуре."
+    },
+    {
+      topic: "Психология развития",
+      q: "Кто из отечественных психологов ввел понятие «Зона ближайшего развития» (ЗБР)?",
+      options: [
+        "А.Н. Леонтьев",
+        "Л.С. Выготский",
+        "С.Л. Рубинштейн",
+        "Д.Б. Эльконин"
+      ],
+      correct: 1,
+      exp: "Лев Семенович Выготский сформулировал концепцию ЗБР, доказав, что обучение должно вести за собой развитие, а не плестись в его хвосте."
+    },
+    {
+      topic: "История педагогики",
+      q: "Кому принадлежит известная педагогическая формула: «Как можно больше требования к человеку и как можно больше уважения к нему»?",
+      options: [
+        "К.Д. Ушинскому",
+        "А.С. Макаренко",
+        "В.А. Сухомлинскому",
+        "Я.А. Коменскому"
+      ],
+      correct: 1,
+      exp: "Это базовый принцип гуманизма и дисциплины в педагогической системе Антона Семеновича Макаренко."
+    },
+    {
+      topic: "Возрастная психология",
+      q: "Какой вид деятельности является ведущим в подростковом возрасте (11–15 лет) согласно периодизации Д.Б. Эльконина?",
+      options: [
+        "Сюжетно-ролевая игра",
+        "Учебная деятельность",
+        "Интимно-личностное общение со сверстниками",
+        "Учебно-профессиональная деятельность"
+      ],
+      correct: 2,
+      exp: "Для подростков главным становится общение со сверстниками и поиск своего места в группе; учебно-профессиональная деятельность становится ведущей в старшем школьном возрасте (15–17 лет)."
+    },
+    {
+      topic: "Учебные книги Ушинского",
+      q: "Какая книга К.Д. Ушинского стала революционным учебником для начального обучения русскому языку и чтению?",
+      options: [
+        "«Родное слово»",
+        "«Азбука»",
+        "«Букварь»",
+        "«Живая речь»"
+      ],
+      correct: 0,
+      exp: "Книга «Родное слово» (1864) выдержала более 140 переизданий и включала методическое руководство для учителей и родителей."
+    },
+    {
+      topic: "Теория воспитания",
+      q: "Что означает «субъект-субъектный подход» в современной педагогике?",
+      options: [
+        "Учитель транслирует знания, а ученик пассивно их усваивает",
+        "Ученик и учитель выступают как равноправные активные участники образовательного процесса",
+        "Ученик самостоятельно выбирает, ходить ли ему в школу",
+        "Оценка ставится только по результатам тестов"
+      ],
+      correct: 1,
+      exp: "Субъект-субъектный подход лежит в основе педагогики сотрудничества и ФГОС: ученик — активный деятель, а не объект воздействия."
+    },
+    {
+      topic: "Цитаты классиков",
+      q: "Кому принадлежат слова: «В воспитании все должно основываться на личности воспитателя, потому что воспитательная сила изливается только из живого источника человеческой личности»?",
+      options: [
+        "Н.И. Пирогову",
+        "К.Д. Ушинскому",
+        "Л.Н. Толстому",
+        "П.Ф. Каптереву"
+      ],
+      correct: 1,
+      exp: "Эта цитата принадлежит К.Д. Ушинскому (из работы «Три элемента школы»), подчеркивая, что никакие уставы и программы не заменят личность учителя."
+    }
+  ];
+
+  let currentIdx = 0;
+  let score = 0;
+
+  function renderQuestion() {
+    const container = document.getElementById("quiz-container");
+    if (currentIdx >= questions.length) {
+      container.innerHTML = `
+        <div class="score-box">
+          <h2>Тест завершен!</h2>
+          <div class="score-number">${score} из ${questions.length}</div>
+          <p>${score >= 6 ? "Отличный результат! Вы готовы к региональному этапу." : "Хорошая тренировка! Повторите шпаргалку в соседней вкладке и попробуйте еще раз."}</p>
+          <button class="btn-primary" onclick="restartQuiz()">Пройти тест заново</button>
+        </div>
+      `;
+      return;
+    }
+
+    const item = questions[currentIdx];
+    document.getElementById("q-counter").textContent = `Вопрос ${currentIdx + 1} из ${questions.length}`;
+    document.getElementById("q-topic").textContent = item.topic;
+    document.getElementById("q-text").textContent = item.q;
+    document.getElementById("q-explanation").style.display = "none";
+    document.getElementById("next-btn").style.display = "none";
+
+    const optionsBox = document.getElementById("q-options");
+    optionsBox.innerHTML = "";
+
+    item.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(idx, btn);
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(selectedIdx, clickedBtn) {
+    const item = questions[currentIdx];
+    const allBtns = document.querySelectorAll(".option-btn");
+    allBtns.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === item.correct) btn.classList.add("correct");
+    });
+
+    if (selectedIdx === item.correct) {
+      score++;
+    } else {
+      clickedBtn.classList.add("wrong");
+    }
+
+    const expBox = document.getElementById("q-explanation");
+    expBox.innerHTML = `<strong>Пояснение:</strong> ${item.exp}`;
+    expBox.style.display = "block";
+    document.getElementById("next-btn").style.display = "inline-block";
+  }
+
+  function nextQuestion() {
+    currentIdx++;
+    renderQuestion();
+  }
+
+  function restartQuiz() {
+    currentIdx = 0;
+    score = 0;
+    document.getElementById("quiz-container").innerHTML = `
+      <div class="quiz-header">
+        <span id="q-counter"></span>
+        <span id="q-topic" class="badge"></span>
+      </div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+      <div class="explanation" id="q-explanation"></div>
+      <button class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">Следующий вопрос →</button>
+    `;
+    renderQuestion();
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function toggleSolution(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+  }
+
+  renderQuestion();
+</script>
+</body>
+</html>
